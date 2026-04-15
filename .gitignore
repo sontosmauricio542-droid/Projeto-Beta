@@ -10,5 +10,5 @@ build/
 .venv
 venv/
 .idea/
-.vscode/
+# .vscode/ is tracked intentionally (shared workspace config)
 *.log
