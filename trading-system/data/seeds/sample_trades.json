@@ -1,0 +1,47 @@
+[
+  {
+    "data": "2024-01-15 09:32",
+    "ativo": "BTCUSDT",
+    "direcao": "Long",
+    "estrategia": "Pullback",
+    "entrada": 42150.0,
+    "saida": 43300.0,
+    "tamanho": 0.01,
+    "resultado": "Win",
+    "pnl_pct": 0.0273,
+    "emocao": "Controlado",
+    "seguiu_plano": true,
+    "notas": "Pullback na EMA21 H4. Engolfo de alta + volume acima da média. Stop abaixo da mínima.",
+    "score_setup": 88
+  },
+  {
+    "data": "2024-01-15 14:05",
+    "ativo": "ETHUSDT",
+    "direcao": "Long",
+    "estrategia": "Breakout",
+    "entrada": 2650.0,
+    "saida": 2580.0,
+    "tamanho": 0.1,
+    "resultado": "Loss",
+    "pnl_pct": -0.0264,
+    "emocao": "Ansioso",
+    "seguiu_plano": false,
+    "notas": "Entrei no breakout sem aguardar reteste. Volume fraco na ruptura. Erro de impaciência.",
+    "score_setup": 38
+  },
+  {
+    "data": "2024-01-16 10:15",
+    "ativo": "BTCUSDT",
+    "direcao": "Short",
+    "estrategia": "Reversao",
+    "entrada": 43800.0,
+    "saida": 42900.0,
+    "tamanho": 0.01,
+    "resultado": "Win",
+    "pnl_pct": 0.0205,
+    "emocao": "Controlado",
+    "seguiu_plano": true,
+    "notas": "Resistência H4 + divergência RSI + engolfo de baixa. Confluência alta. Setup A+.",
+    "score_setup": 92
+  }
+]
