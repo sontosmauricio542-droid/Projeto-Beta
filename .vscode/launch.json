@@ -1,0 +1,54 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "▶ Simulação 4 Semanas",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/trading-system/main.py",
+      "args": ["simulate"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/trading-system",
+      "justMyCode": true
+    },
+    {
+      "name": "▶ Sessão de Trading (Demo)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/trading-system/main.py",
+      "args": ["session", "Seu Nome"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/trading-system",
+      "justMyCode": true
+    },
+    {
+      "name": "▶ Backtest de Estratégia",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/trading-system/main.py",
+      "args": ["backtest"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/trading-system",
+      "justMyCode": true
+    },
+    {
+      "name": "▶ Info / Arquitetura",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/trading-system/main.py",
+      "args": ["info"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/trading-system",
+      "justMyCode": true
+    },
+    {
+      "name": "🐛 Debug — Arquivo Atual",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/trading-system",
+      "justMyCode": false
+    }
+  ]
+}

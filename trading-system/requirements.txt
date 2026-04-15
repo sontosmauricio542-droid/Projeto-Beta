@@ -1,0 +1,15 @@
+# Trading Trainer Platform — Python dependencies
+# All modules use the standard library only; no external packages required.
+# Optional: install these for enhanced development experience.
+
+# Testing
+pytest>=7.0
+pytest-cov>=4.0
+
+# Code quality
+ruff>=0.1.0
+mypy>=1.0
+
+# Optional: for future web dashboard extension
+# fastapi>=0.100
+# uvicorn>=0.23

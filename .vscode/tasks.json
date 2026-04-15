@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Simulação 4 Semanas",
+      "type": "shell",
+      "command": "python main.py simulate",
+      "options": { "cwd": "${workspaceFolder}/trading-system" },
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Sessão de Trading",
+      "type": "shell",
+      "command": "python main.py session",
+      "options": { "cwd": "${workspaceFolder}/trading-system" },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backtest",
+      "type": "shell",
+      "command": "python main.py backtest",
+      "options": { "cwd": "${workspaceFolder}/trading-system" },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Arquitetura (info)",
+      "type": "shell",
+      "command": "python main.py info",
+      "options": { "cwd": "${workspaceFolder}/trading-system" },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    }
+  ]
+}
