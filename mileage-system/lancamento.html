@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lançamento — KM Operacional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Overlay mobile -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Loading -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <p>Salvando registro...</p>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✓</span>
+  <span id="toastMsg">Mensagem</span>
+</div>
+
+<div class="app-layout">
+
+  <!-- ========================= SIDEBAR ========================= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-logo">
+        <div class="sidebar-logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13" rx="2"/>
+            <path d="M16 8h4l3 5v3h-7V8z"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/>
+            <circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </div>
+        <div class="sidebar-logo-text">
+          <h2>KM Operacional</h2>
+          <span>Gestão de Frota</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="nav-section-label">Principal</p>
+
+      <a href="dashboard.html" class="nav-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+      </a>
+
+      <a href="lancamento.html" class="nav-item active">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Novo Lançamento
+      </a>
+
+      <p class="nav-section-label">Relatórios</p>
+      <a href="#" class="nav-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        Histórico
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div class="user-details">
+          <p id="userName">Usuário</p>
+          <span id="userRole">Admin</span>
+        </div>
+      </div>
+      <button class="btn-logout" id="btnLogout">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Sair do sistema
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================= MAIN ========================= -->
+  <div class="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="6"  x2="21" y2="6"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="topbar-left">
+          <span class="topbar-title">Novo Lançamento</span>
+          <span class="topbar-subtitle">Registre os dados operacionais do dia</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <a href="dashboard.html" class="btn btn-secondary" style="padding:8px 16px;font-size:.85rem;">
+          ← Voltar ao Dashboard
+        </a>
+      </div>
+    </header>
+
+    <!-- Page Body -->
+    <main class="page-body">
+
+      <div class="form-card">
+        <div class="form-card-header">
+          <div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 style="color:#93c5fd;">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <h2>Formulário de Lançamento</h2>
+            <p>Preencha os dados operacionais. Os totais são calculados automaticamente.</p>
+          </div>
+        </div>
+
+        <div class="form-card-body">
+          <form id="formLancamento" novalidate>
+
+            <!-- SEÇÃO: IDENTIFICAÇÃO -->
+            <p class="form-section-label">Identificação</p>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <div class="form-field">
+                <label for="fData">Data do Registro *</label>
+                <input type="date" id="fData" required />
+              </div>
+              <div class="form-field">
+                <label for="fTurno">Turno</label>
+                <select id="fTurno">
+                  <option value="integral">Integral</option>
+                  <option value="manha">Manhã</option>
+                  <option value="tarde">Tarde</option>
+                  <option value="noite">Noite</option>
+                </select>
+              </div>
+            </div>
+
+            <hr class="form-divider" />
+
+            <!-- SEÇÃO: QUILOMETRAGEM -->
+            <p class="form-section-label">Quilometragem</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="fTacom">Tacom (km) *</label>
+                <input type="number" id="fTacom" placeholder="0" min="0" step="0.1" required />
+              </div>
+              <div class="form-field">
+                <label for="fGlobus">Globus (km) *</label>
+                <input type="number" id="fGlobus" placeholder="0" min="0" step="0.1" required />
+              </div>
+              <div class="form-field">
+                <label for="fOcioso">KM Ocioso (km) *</label>
+                <input type="number" id="fOcioso" placeholder="0" min="0" step="0.1" required />
+              </div>
+              <div class="form-field">
+                <label for="fImprodutivo">KM Improdutivo (km)</label>
+                <input type="number" id="fImprodutivo" placeholder="0" min="0" step="0.1" />
+              </div>
+            </div>
+
+            <hr class="form-divider" />
+
+            <!-- SEÇÃO: ABASTECIMENTO -->
+            <p class="form-section-label">Abastecimento</p>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <div class="form-field">
+                <label for="fAbastecimento">Abastecimento (litros)</label>
+                <input type="number" id="fAbastecimento" placeholder="0" min="0" step="0.01" />
+              </div>
+              <div class="form-field">
+                <label for="fObs">Observações</label>
+                <input type="text" id="fObs" placeholder="Ex: troca de óleo, manutenção..." maxlength="200" />
+              </div>
+            </div>
+
+            <hr class="form-divider" />
+
+            <!-- SEÇÃO: RESUMO CALCULADO -->
+            <p class="form-section-label">Resumo Calculado (automático)</p>
+            <div class="calc-summary">
+              <div class="calc-item">
+                <label>Total (Tacom + Globus)</label>
+                <span class="calc-value" id="calcTotal">0 km</span>
+              </div>
+              <div class="calc-item">
+                <label>Diferença (Tacom − Globus)</label>
+                <span class="calc-value" id="calcDiferenca">0 km</span>
+              </div>
+              <div class="calc-item">
+                <label>% Ocioso sobre Total</label>
+                <span class="calc-value" id="calcPctOcioso">0%</span>
+              </div>
+              <div class="calc-item">
+                <label>Eficiência Operacional</label>
+                <span class="calc-value" id="calcEficiencia">—</span>
+              </div>
+            </div>
+
+            <!-- Alerta prévia antes de salvar -->
+            <div id="formAlert" class="alert-banner alert-yellow" style="display:none;margin-bottom:16px;">
+              <div class="alert-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <div>
+                <p class="alert-title" id="formAlertTitle">Atenção</p>
+                <p class="alert-msg"  id="formAlertMsg">Verifique os dados antes de salvar.</p>
+              </div>
+            </div>
+
+            <!-- Ações -->
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="btnLimpar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="1 4 1 10 7 10"/>
+                  <path d="M3.51 15a9 9 0 1 0 .49-3.38"/>
+                </svg>
+                Limpar Formulário
+              </button>
+              <button type="submit" class="btn btn-success" id="btnSalvar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                  <polyline points="17 21 17 13 7 13 7 21"/>
+                  <polyline points="7 3 7 8 15 8"/>
+                </svg>
+                <span id="btnSalvarText">Salvar Registro</span>
+                <span id="btnSalvarSpinner" class="spinner hidden"></span>
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- ====== ÚLTIMOS REGISTROS (mini-tabela) ====== -->
+      <div class="table-card" style="margin-top:24px;max-width:720px;">
+        <div class="table-header">
+          <div>
+            <p class="table-title">Últimos 5 Registros</p>
+            <p style="font-size:.78rem;color:var(--text-muted);margin-top:2px;">Registros mais recentes do sistema</p>
+          </div>
+          <a href="dashboard.html" class="btn btn-secondary" style="padding:7px 14px;font-size:.82rem;">Ver todos</a>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Tacom</th>
+                <th>Globus</th>
+                <th>Ocioso</th>
+                <th>Diferença</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="miniTableBody">
+              <tr><td colspan="6" class="table-empty">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- /main-content -->
+</div><!-- /app-layout -->
+
+<script type="module" src="js/lancamento.js"></script>
+</body>
+</html>
